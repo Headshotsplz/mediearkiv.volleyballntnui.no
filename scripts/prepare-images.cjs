@@ -1,0 +1,37 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const sharp=require('sharp');
+const {scan}=require('./build.cjs');
+const root=path.resolve(__dirname,'..');
+async function prepare(){
+ const originals=path.join(root,'bilder');
+ if(!fs.existsSync(originals))throw new Error('Originalmappen bilder finnes ikke på denne maskinen. Bruk npm run build for ferdige nettbilder.');
+ const data=scan(originals);
+ const out=path.resolve(root,'web-archive');
+ const marker=path.join(out,'.prepared-images');
+ if(path.dirname(out)!==root||path.basename(out)!=='web-archive')throw new Error('Uventet målmappe');
+ if(fs.existsSync(out)){
+  if(fs.lstatSync(out).isSymbolicLink()||!fs.existsSync(marker))throw new Error('web-archive er ikke en administrert mappe');
+  fs.rmSync(out,{recursive:true});
+ }
+ fs.mkdirSync(path.join(out,'media'),{recursive:true});fs.writeFileSync(marker,'Generated web copies; originals remain in bilder');
+ let bytes=0,count=0;
+ for(const album of data.albums){
+  const cover=album.cover;
+  for(const photo of album.images){
+   const source=photo.src;
+   const relative=source.slice('media/'.length).split('/').map(decodeURIComponent).join(path.sep);
+   const input=path.resolve(originals,relative);
+   if(!input.startsWith(originals+path.sep))throw new Error('Uventet bildebane');
+   const destination=path.join(out,'media',relative+'.webp');
+   fs.mkdirSync(path.dirname(destination),{recursive:true});
+   const info=await sharp(input).autoOrient().resize({width:2400,height:2400,fit:'inside',withoutEnlargement:true}).webp({quality:88}).toFile(destination);
+   photo.src=source+'.webp';photo.filename+='.webp';
+   if(source===cover)album.cover=photo.src;
+   bytes+=info.size;count++;
+  }
+ }
+ fs.writeFileSync(path.join(out,'data.json'),JSON.stringify(data,null,2)+'\n');
+ console.log(`Klargjort ${count} nettbilder, ${(bytes/1024/1024).toFixed(1)} MB. Originalene er uendret.`);
+}
+prepare().catch(error=>{console.error(error.message);process.exitCode=1;});

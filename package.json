@@ -1,0 +1,14 @@
+{
+  "name": "ntnui-volleyball-mediearkiv",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "start": "node scripts/serve.cjs",
+    "test": "node --test tests/build.test.cjs",
+    "prepare:images": "node scripts/prepare-images.cjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

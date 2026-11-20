@@ -1,0 +1,52 @@
+NTNUI VOLLEYBALL – MEDIEARKIV
+
+Legg bilder i mappen bilder. Bruk én undermappe per album:
+  bilder/2026/2026-11-20 NTNUI mot BSI/bilde01.jpg
+  bilder/2026/2026-11-20 NTNUI mot BSI/bilde02.jpg
+
+Årsmapper og album dukker opp etter at nettbildene klargjøres og nettsiden bygges på nytt.
+Du kan lage flere år og album selv. Tomme årsmapper vises, tomme album vises ikke.
+Støttede bildefiler: jpg, jpeg, png, webp, avif og gif.
+
+KREDITERING
+Kopier album-mal.json til albummappen og kall kopien album.json.
+Fyll inn tittel, dato, fotograf, kategori og korrekt kreditering.
+Kategori kan for eksempel være Damer, Herrer, Sosialt eller Annet.
+cover er filnavnet til albumets forside. Tom verdi bruker første bilde.
+Uten album.json brukes mappenavnet som tittel. Manglende fotograf vises
+som «Fotograf ikke oppgitt». Det gis ingen automatisk CC-lisens.
+
+Bruk bare CC BY 4.0 hvis fotografen har gitt denne tillatelsen.
+Kristin: Foto: Kristin Sel Skråmestø / @kristinselfoto
+Hannah: Foto: Hannah Brevik Aarønes
+Blits: Foto: Fotografens navn/NTNUI (CC BY 4.0)
+
+Ved flere fotografer i ett album kan images inneholde overstyringer:
+  "images": {
+    "bilde01.jpg": {
+      "credit": "Foto: Hannah Brevik Aarønes",
+      "photographer": "Hannah Brevik Aarønes",
+      "alt": "Spillere samlet ved nettet",
+      "licenseUrl": ""
+    }
+  }
+
+FORHÅNDSVISNING
+Dobbeltklikk «Start mediearkiv.cmd». Node.js må være installert.
+Åpne http://127.0.0.1:4174 i nettleseren.
+Etter at du har lagt inn nye bilder: stopp serveren med Ctrl+C og start på nytt.
+
+SENERE PUBLISERING PÅ VERCEL
+Dette er et separat prosjekt. Hovednettsiden er ikke endret.
+Byggekommando: npm run build. Ferdig nettside: dist.
+Koble mediearkiv.volleyballntnui.no til dette prosjektet når det er klart.
+Kjør npm run prepare:images lokalt før npm run build.
+Nettbilder og albuminformasjon i web-archive sendes til GitHub.
+Vercel bygger fra web-archive; originalmappen bilder sendes ikke til GitHub.
+Dette er ikke et opplastingsskjema.
+Originalfiler i bilder beholdes urørt. Store originalarkiver bør senere
+flyttes til egen bildelagring med mindre forhåndsvisninger.
+
+Toppbildet er hentet fra klubbens eksisterende nettside, med kreditering synlig.
+Nedlasting fra albumene gir nettversjoner, ikke originalfilene.
+Se README.md for oppdaterings- og publiseringsrutinen.
