@@ -1,0 +1,46 @@
+/* Match the homepage's type scale, spacing and shared contact/footer. */
+:root{--bg:#101c16;--paper:#15261e;--line:#506a56}
+h1,h2,h3{line-height:1.02}
+.hero{height:450px;min-height:0}
+.hero-copy{width:100%;padding:30px 5.5% 48px}
+.hero h1{font-size:clamp(3.2rem,5.5vw,5rem);margin-bottom:16px}
+.eyebrow{font-size:.77rem;margin-bottom:22px}
+.hero .eyebrow{margin-bottom:12px}
+.hero-copy>p:not(.eyebrow){font-size:1rem;max-width:430px}
+.hero .button{font-size:.95rem;padding:17px 25px;margin-top:0}
+.hero-credit{font-size:.65rem}
+.archive{max-width:none;padding-left:max(5.5%,calc((100vw - 1420px)/2));padding-right:max(5.5%,calc((100vw - 1420px)/2))}
+.section-head h2{font-size:2.4rem}
+.contact{padding:32px 5.5%;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.contact .eyebrow{color:var(--yellow)}
+.contact h2{font-size:2.4rem;letter-spacing:-.02em;margin-bottom:15px}
+.contact p:last-child{margin:0}
+.contact .email{font-size:clamp(1rem,2vw,1.6rem);border-bottom:1px solid #ffffff66;padding-bottom:10px;overflow-wrap:anywhere}
+.contact .text-link{display:flex;align-items:center;justify-content:space-between;gap:25px;width:fit-content;max-width:100%;font-size:.95rem;font-weight:600;margin-top:20px;border-bottom:1px solid;padding:6px 0}
+.contact a:hover{color:var(--yellow)}
+footer{padding:45px max(5.5%,calc((100vw - 1420px)/2)) 25px;background:var(--green);color:white;border-top:1px solid #ffffff30;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:25px;font-size:.85rem}
+footer .brand{margin:0}
+footer .club-logo{display:block;width:138px;height:116px;object-fit:contain}
+footer .footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:inherit}
+footer .footer-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+footer a:hover,footer button:hover{color:inherit;text-decoration:underline}
+footer .footer-links .footer-social{width:44px;height:44px;justify-content:center;border-radius:50%;text-decoration:none}
+footer .footer-social svg{display:block;width:24px;height:24px}
+footer .footer-social:hover{background:#ffffff1f}
+footer .footer-links .footer-report{border:1px solid currentColor;border-radius:4px;padding:0 12px;gap:8px}
+footer .archive-footer-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #ffffff30;padding-top:12px}
+.archive-footer-links button,.archive-footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:inherit}
+@media(max-width:650px){
+ .hero{height:370px;min-height:0}
+ .hero-copy{padding-top:24px}
+ .hero h1{font-size:3.2rem;line-height:1}
+ .hero .eyebrow{font-size:.65rem}
+ .hero-copy>p:not(.eyebrow){max-width:280px;font-size:.95rem;line-height:1.5;margin-bottom:18px}
+ .hero .button{padding:12px 18px}
+ .contact{display:block}
+ .contact>div+div{margin-top:35px}
+ .contact .email{font-size:1.25rem}
+ footer{align-items:flex-start;flex-direction:column}
+ footer .club-logo{width:130px;height:109px}
+ footer .archive-footer-links{width:100%}
+}
