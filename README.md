@@ -38,6 +38,17 @@ inn i Git. Push endringene etter lokal kontroll; Vercel bygger fra denne mappen
 og trenger ikke tilgang til originalene.
 
 Nedlastingsknappen tilbyr nettversjonen. Originalfiler publiseres ikke.
+Undermapper med bilder vises inne i det overordnede albumet, for eksempel
+`bilder/2026/Julebord/Fotoveggen/`. Undermappen har sin egen `album.json`;
+fotografkrediteringen arves ikke fra albumet over. Bruk `"creditNotRequired": true`
+for selvutløserbilder som uttrykkelig skal vises uten kreditering.
+
+For å klargjøre bare ett album og beholde øvrige publiserte album uendret:
+
+```sh
+node scripts/prepare-images.cjs --album=2026/Julebord/Fotoveggen
+```
+
 For et større arkiv eller nedlasting av originaler bør bildene flyttes til
 egen bildelagring.
 

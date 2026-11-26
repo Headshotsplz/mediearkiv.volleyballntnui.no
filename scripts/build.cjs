@@ -15,7 +15,8 @@ function isPhotoFile(dir,entry){
 }
 function scan(folder){
  const albums=[];const years=new Set();
- function walk(dir){
+ function walk(dir,parentId=null){
+  let nextParent=parentId;
   const entries=fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'nb',{numeric:true}));
   const relative=path.relative(folder,dir);const year=relative.split(path.sep)[0];
   if(/^\d{4}$/.test(year))years.add(year);
@@ -25,11 +26,12 @@ function scan(folder){
    const config=path.join(dir,'album.json');const meta=fs.existsSync(config)?JSON.parse(fs.readFileSync(config,'utf8').replace(/^\uFEFF/,'')):{};
    const title=meta.title||path.basename(dir);const date=meta.date||(/^\d{4}-\d{2}-\d{2}/.exec(path.basename(dir))||[''])[0];
    if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))))throw new Error('Ugyldig dato i '+relative+': bruk YYYY-MM-DD');
-   const images=photos.map(e=>{const override=meta.images?.[e.name]||{};return {src:'media/'+encode(path.join(relative,e.name)),filename:e.name,alt:override.alt||title,photographer:override.photographer??meta.photographer??'',credit:override.credit??meta.credit??(meta.photographer?'Foto: '+meta.photographer:''),creditUrl:override.creditUrl??meta.creditUrl??'',licenseUrl:override.licenseUrl??meta.licenseUrl??''};});
+   const images=photos.map(e=>{const override=meta.images?.[e.name]||{};return {src:'media/'+encode(path.join(relative,e.name)),filename:e.name,alt:override.alt||title,photographer:override.photographer??meta.photographer??'',credit:override.credit??meta.credit??(meta.photographer?'Foto: '+meta.photographer:''),creditUrl:override.creditUrl??meta.creditUrl??'',licenseUrl:override.licenseUrl??meta.licenseUrl??'',creditNotRequired:override.creditNotRequired??meta.creditNotRequired??false};});
    const cover=images.find(i=>i.filename===meta.cover)||images[0];
-   albums.push({id:crypto.createHash('sha256').update(relative.replaceAll(path.sep,'/')).digest('hex').slice(0,16),year,title,date,category:meta.category||'Annet',description:meta.description||'',photographer:meta.photographer||'',cover:cover.src,images});
+   albums.push({id:crypto.createHash('sha256').update(relative.replaceAll(path.sep,'/')).digest('hex').slice(0,16),parentId,year,title,date,category:meta.category||'Annet',description:meta.description||'',photographer:meta.photographer||'',cover:cover.src,images});
   }
-  for(const e of entries)if(e.isDirectory()&&!e.name.startsWith('.'))walk(path.join(dir,e.name));
+  if(photos.length)nextParent=albums[albums.length-1].id;
+  for(const e of entries)if(e.isDirectory()&&!e.name.startsWith('.'))walk(path.join(dir,e.name),nextParent);
  }
  walk(folder);albums.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'nb'));
  return {years:[...years].sort().reverse(),albums};
