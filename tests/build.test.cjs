@@ -21,3 +21,14 @@ test('Nested photo-wall albums preserve their parent and explicitly omit credits
   assert.equal(album.images[0].credit,'Foto: David');assert.equal(album.parentId,null);
  }finally{if(path.dirname(root)!==path.resolve(os.tmpdir())||!path.basename(root).startsWith('ntnui-archive-test-'))throw new Error('Unsafe test cleanup');fs.rmSync(root,{recursive:true});}
 });
+
+
+test('A parent with no direct photos keeps its album and gets a child cover',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'ntnui-archive-test-'));
+ try{
+  const parent=path.join(root,'2026','Julebord'),child=path.join(parent,'Julebordbilder');fs.mkdirSync(child,{recursive:true});
+  fs.writeFileSync(path.join(parent,'album.json'),JSON.stringify({title:'Julebord 2026'}));fs.writeFileSync(path.join(child,'a.jpg'),'fixture');
+  const data=scan(root),album=data.albums.find(a=>a.title==='Julebord 2026'),photos=data.albums.find(a=>a.title==='Julebordbilder');
+  assert.equal(album.images.length,0);assert.equal(photos.parentId,album.id);assert.equal(album.cover,photos.cover);
+ }finally{if(path.dirname(root)!==path.resolve(os.tmpdir())||!path.basename(root).startsWith('ntnui-archive-test-'))throw new Error('Unsafe test cleanup');fs.rmSync(root,{recursive:true});}
+});
