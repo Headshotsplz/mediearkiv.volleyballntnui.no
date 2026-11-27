@@ -20,12 +20,13 @@ function scan(folder){
   const entries=fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'nb',{numeric:true}));
   const relative=path.relative(folder,dir);const year=relative.split(path.sep)[0];
   if(/^\d{4}$/.test(year))years.add(year);
-  const photos=entries.filter(e=>isPhotoFile(dir,e));
   const config=path.join(dir,'album.json');
+  const meta=fs.existsSync(config)?JSON.parse(fs.readFileSync(config,'utf8').replace(/^\uFEFF/,'')):{};
+  const excluded=new Set(meta.excludeImages||[]);
+  const photos=entries.filter(e=>isPhotoFile(dir,e)&&!excluded.has(e.name));
   const isAlbum=photos.length||fs.existsSync(config);
   if(isAlbum){
    if(!/^\d{4}$/.test(year))throw new Error('Legg bildene i en årsmappe: bilder/2026/Album');
-   const meta=fs.existsSync(config)?JSON.parse(fs.readFileSync(config,'utf8').replace(/^\uFEFF/,'')):{};
    const title=meta.title||path.basename(dir);const date=meta.date||(/^\d{4}-\d{2}-\d{2}/.exec(path.basename(dir))||[''])[0];
    if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z'))))throw new Error('Ugyldig dato i '+relative+': bruk YYYY-MM-DD');
    const images=photos.map(e=>{const override=meta.images?.[e.name]||{};return {src:'media/'+encode(path.join(relative,e.name)),filename:e.name,alt:override.alt||title,photographer:override.photographer??meta.photographer??'',credit:override.credit??meta.credit??(meta.photographer?'Foto: '+meta.photographer:''),creditUrl:override.creditUrl??meta.creditUrl??'',licenseUrl:override.licenseUrl??meta.licenseUrl??'',creditNotRequired:override.creditNotRequired??meta.creditNotRequired??false};});

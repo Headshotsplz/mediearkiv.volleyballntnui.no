@@ -32,3 +32,14 @@ test('A parent with no direct photos keeps its album and gets a child cover',()=
   assert.equal(album.images.length,0);assert.equal(photos.parentId,album.id);assert.equal(album.cover,photos.cover);
  }finally{if(path.dirname(root)!==path.resolve(os.tmpdir())||!path.basename(root).startsWith('ntnui-archive-test-'))throw new Error('Unsafe test cleanup');fs.rmSync(root,{recursive:true});}
 });
+
+
+test('Excluded photos stay on disk but are omitted from the album',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'ntnui-archive-test-'));
+ try{
+  const dir=path.join(root,'2026','Test');fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'keep.jpg'),'fixture');fs.writeFileSync(path.join(dir,'other-team.jpg'),'fixture');
+  fs.writeFileSync(path.join(dir,'album.json'),JSON.stringify({excludeImages:['other-team.jpg']}));
+  assert.deepEqual(scan(root).albums[0].images.map(i=>i.filename),['keep.jpg']);assert(fs.existsSync(path.join(dir,'other-team.jpg')));
+ }finally{if(path.dirname(root)!==path.resolve(os.tmpdir())||!path.basename(root).startsWith('ntnui-archive-test-'))throw new Error('Unsafe test cleanup');fs.rmSync(root,{recursive:true});}
+});
