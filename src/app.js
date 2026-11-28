@@ -10,7 +10,7 @@
  let currentAlbum=null,photoIndex=0;const t=key=>words[lang][key]||key;
  function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
  function route(){const parts=location.hash.slice(1).split('/');return {year:parts[0]==='year'?parts[1]:null,album:parts[0]==='album'?parts[1]:null};}
- function image(src,alt){const img=el('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';return img;}
+ function image(src,alt){const img=el('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>img.classList.toggle('portrait',img.naturalHeight>img.naturalWidth));return img;}
  function children(album){return data.albums.filter(a=>a.parentId===album.id);}
  function photoCount(album){return album.images.length+children(album).reduce((n,a)=>n+photoCount(a),0);}
  function albumCard(album){const card=el('a','folder-card album-card');card.href='#album/'+album.id;const cover=el('div','folder-cover');cover.append(image(album.cover,''));const bar=el('div','folder-bar');bar.append(el('h3','',album.title),el('small','',`${album.date?new Intl.DateTimeFormat(lang==='nb'?'nb-NO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(album.date+'T12:00:00Z'))+' · ':''}${photoCount(album)} ${t('photos')}`));card.append(cover,bar);return card;}
