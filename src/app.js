@@ -6,6 +6,8 @@
  Object.assign(words.en,{join:'Join us',teams:'Our teams',matches:'Matches and standings',about:'About the club',members:'For members',honors:'Honours',training:'Training times',suggestions:'Suggestions',eventsHandbook:'Event handbook',clubHandbook:'Club handbook',antidoping:'Anti-doping'});
  Object.assign(words.nb,{contactEyebrow:'VI SEES I HALLEN',contactTitle:'Noe du lurer på?',contactBody:'Vi hjelper deg med å finne veien inn.',report:'Varsling'});
  Object.assign(words.en,{contactEyebrow:'SEE YOU ON COURT',contactTitle:'Any questions?',contactBody:'We help you find your way into the club.',report:'Report a concern'});
+ Object.assign(words.nb,{sourceAlbum:'Bilder i Google Foto ↗',sourceHelp:'Åpne albumet og velg ⋮ → Last ned alle for å laste ned hele albumet. Enkeltbilder kan også lastes ned der.'});
+ Object.assign(words.en,{sourceAlbum:'Photos in Google Photos ↗',sourceHelp:'Open the album and choose ⋮ → Download all to download the entire album. You can also download individual photos there.'});
  let lang='nb';try{lang=localStorage.getItem('archive-language')==='en'?'en':'nb';}catch{}
  let currentAlbum=null,photoIndex=0;const t=key=>words[lang][key]||key;
  function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
@@ -13,10 +15,13 @@
  function image(src,alt){const img=el('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>img.classList.toggle('portrait',img.naturalHeight>img.naturalWidth));return img;}
  function children(album){return data.albums.filter(a=>a.parentId===album.id);}
  function photoCount(album){return album.images.length+children(album).reduce((n,a)=>n+photoCount(a),0);}
- function albumCard(album){const card=el('a','folder-card album-card');card.href='#album/'+album.id;const cover=el('div','folder-cover');cover.append(image(album.cover,''));const bar=el('div','folder-bar');bar.append(el('h3','',album.title),el('small','',`${album.date?new Intl.DateTimeFormat(lang==='nb'?'nb-NO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(album.date+'T12:00:00Z'))+' · ':''}${photoCount(album)} ${t('photos')}`));card.append(cover,bar);return card;}
+ function albumCard(album){const card=el('a','folder-card album-card');card.href='#album/'+album.id;const cover=el('div','folder-cover');const coverImage=image(album.cover,'');if(album.coverFit==='contain')coverImage.style.objectFit='contain';cover.append(coverImage);const bar=el('div','folder-bar');bar.append(el('h3','',album.title),el('small','',`${album.date?new Intl.DateTimeFormat(lang==='nb'?'nb-NO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(album.date+'T12:00:00Z'))+' · ':''}${photoCount(album)} ${t('photos')}`));card.append(cover,bar);return card;}
  function crumb(label,href){const node=el(href?'a':'span','',label);if(href)node.href=href;else node.setAttribute('aria-current','page');$('breadcrumbs').append(node);}
  function render(){
   const {album:id}=route();currentAlbum=id?data.albums.find(a=>a.id===id):null;
+  const sourceAlbum=safeLicence(currentAlbum?.sourceAlbumUrl);
+  $('album-downloads').hidden=!sourceAlbum;$('viewer-source-album').hidden=!sourceAlbum;
+  for(const link of [$('source-album'),$('viewer-source-album')]){if(sourceAlbum)link.href=sourceAlbum;else link.removeAttribute('href');}
   $('hero').hidden=Boolean(id);$('breadcrumbs').replaceChildren();
   if(id){
    crumb(t('archive'),'#folders');$('breadcrumbs').append(el('span','','/'));

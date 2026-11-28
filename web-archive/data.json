@@ -3700,7 +3700,8 @@
           "licenseUrl": "",
           "creditNotRequired": false
         }
-      ]
+      ],
+      "sourceAlbumUrl": "https://photos.google.com/share/AF1QipP1pkaY1b7fBFVquW6GttUk104NOqRE0Rg4DZC2KSrFnlEV4uLlUF36CR_f7O-dzg?key=OE5ZRXh1VjdVaF9sbXFxM1paRnNENnJwSU5oZDFR"
     },
     {
       "id": "b614eb076ac0e661",
@@ -4917,7 +4918,7 @@
       "category": "Damer",
       "description": "",
       "photographer": "Kathinka Stabell Lund",
-      "cover": "media/2026/D1%20-%20Portrettbilder/Brynjelsen.JPG.webp",
+      "cover": "media/2026/D1%20-%20Portrettbilder/Lagbilde_NTNUI.JPG.webp",
       "images": [
         {
           "src": "media/2026/D1%20-%20Portrettbilder/Brynjelsen.JPG.webp",
@@ -6379,7 +6380,8 @@
           "licenseUrl": "",
           "creditNotRequired": false
         }
-      ]
+      ],
+      "coverFit": "contain"
     },
     {
       "id": "211cf02028650772",
@@ -6390,7 +6392,7 @@
       "category": "Herrer",
       "description": "",
       "photographer": "Kathinka Stabell Lund",
-      "cover": "media/2026/H-Elite%20Portrettbilder/IMG_4409.JPG.webp",
+      "cover": "media/2026/H-Elite%20Portrettbilder/IMG_4778.JPG.webp",
       "images": [
         {
           "src": "media/2026/H-Elite%20Portrettbilder/IMG_4409.JPG.webp",
@@ -8532,7 +8534,8 @@
           "licenseUrl": "",
           "creditNotRequired": false
         }
-      ]
+      ],
+      "coverFit": "contain"
     },
     {
       "id": "6cd9ef85dc7ddaff",
@@ -8543,7 +8546,7 @@
       "category": "Herrer",
       "description": "",
       "photographer": "Kathinka Stabell Lund",
-      "cover": "media/2026/H1%20Portrettbilder/IMG_4288.JPG.webp",
+      "cover": "media/2026/H1%20Portrettbilder/IMG_4755.JPG.webp",
       "images": [
         {
           "src": "media/2026/H1%20Portrettbilder/IMG_4288.JPG.webp",
@@ -9935,7 +9938,8 @@
           "licenseUrl": "",
           "creditNotRequired": false
         }
-      ]
+      ],
+      "coverFit": "contain"
     }
   ]
 }
