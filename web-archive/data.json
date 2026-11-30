@@ -13065,6 +13065,781 @@
           "creditNotRequired": false
         }
       ]
+    },
+    {
+      "id": "d6f397e01a5eea56",
+      "parentId": null,
+      "year": "2026",
+      "title": "Midtnordisk 2026",
+      "date": "2026-08-30",
+      "category": "Turnering",
+      "description": "",
+      "sourceAlbumUrl": "https://photos.google.com/share/AF1QipNiJB_vnXeFq5Gus6z-4VfZW1AD8xGVGRQJQsPGtL8Q25Th00HlPnpJXH-ACBP0Ow?key=d0swNXV2eG5YLThaVGlZTzVQUjduNG1qOVg4aTVB",
+      "photographer": "Hannah Brevik Aarønes",
+      "cover": "media/2026/Midtnordisk%202026/IMG_4207.jpg.webp",
+      "coverFit": "contain",
+      "images": [
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4044.jpg.webp",
+          "filename": "IMG_4044.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4047.jpg.webp",
+          "filename": "IMG_4047.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4049.jpg.webp",
+          "filename": "IMG_4049.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4051.jpg.webp",
+          "filename": "IMG_4051.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4052.jpg.webp",
+          "filename": "IMG_4052.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4055.jpg.webp",
+          "filename": "IMG_4055.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4057.jpg.webp",
+          "filename": "IMG_4057.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4060.jpg.webp",
+          "filename": "IMG_4060.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4062.jpg.webp",
+          "filename": "IMG_4062.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4063.jpg.webp",
+          "filename": "IMG_4063.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4064.jpg.webp",
+          "filename": "IMG_4064.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4069.jpg.webp",
+          "filename": "IMG_4069.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4071.jpg.webp",
+          "filename": "IMG_4071.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4075.jpg.webp",
+          "filename": "IMG_4075.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4080.jpg.webp",
+          "filename": "IMG_4080.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4082.jpg.webp",
+          "filename": "IMG_4082.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4083.jpg.webp",
+          "filename": "IMG_4083.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4088.jpg.webp",
+          "filename": "IMG_4088.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4090.jpg.webp",
+          "filename": "IMG_4090.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4095.jpg.webp",
+          "filename": "IMG_4095.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4097.jpg.webp",
+          "filename": "IMG_4097.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4099.jpg.webp",
+          "filename": "IMG_4099.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4102.jpg.webp",
+          "filename": "IMG_4102.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4103.jpg.webp",
+          "filename": "IMG_4103.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4108.jpg.webp",
+          "filename": "IMG_4108.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4112.jpg.webp",
+          "filename": "IMG_4112.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4114.jpg.webp",
+          "filename": "IMG_4114.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4116.jpg.webp",
+          "filename": "IMG_4116.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4125.jpg.webp",
+          "filename": "IMG_4125.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4129.jpg.webp",
+          "filename": "IMG_4129.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4137.jpg.webp",
+          "filename": "IMG_4137.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4139.jpg.webp",
+          "filename": "IMG_4139.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4142.jpg.webp",
+          "filename": "IMG_4142.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4144.jpg.webp",
+          "filename": "IMG_4144.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4146.jpg.webp",
+          "filename": "IMG_4146.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4149.jpg.webp",
+          "filename": "IMG_4149.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4152.jpg.webp",
+          "filename": "IMG_4152.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4155.jpg.webp",
+          "filename": "IMG_4155.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4158.jpg.webp",
+          "filename": "IMG_4158.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4159.jpg.webp",
+          "filename": "IMG_4159.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4165.jpg.webp",
+          "filename": "IMG_4165.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4168.jpg.webp",
+          "filename": "IMG_4168.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4172.jpg.webp",
+          "filename": "IMG_4172.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4176.jpg.webp",
+          "filename": "IMG_4176.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4181.jpg.webp",
+          "filename": "IMG_4181.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4186.jpg.webp",
+          "filename": "IMG_4186.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4188.jpg.webp",
+          "filename": "IMG_4188.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4190.jpg.webp",
+          "filename": "IMG_4190.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4191.jpg.webp",
+          "filename": "IMG_4191.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4192.jpg.webp",
+          "filename": "IMG_4192.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4194.jpg.webp",
+          "filename": "IMG_4194.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4197.jpg.webp",
+          "filename": "IMG_4197.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4202.jpg.webp",
+          "filename": "IMG_4202.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4203.jpg.webp",
+          "filename": "IMG_4203.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4204.jpg.webp",
+          "filename": "IMG_4204.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4207.jpg.webp",
+          "filename": "IMG_4207.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4209.jpg.webp",
+          "filename": "IMG_4209.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4211.jpg.webp",
+          "filename": "IMG_4211.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4214.jpg.webp",
+          "filename": "IMG_4214.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4216.jpg.webp",
+          "filename": "IMG_4216.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4219.jpg.webp",
+          "filename": "IMG_4219.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4229.jpg.webp",
+          "filename": "IMG_4229.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4235.jpg.webp",
+          "filename": "IMG_4235.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4238.jpg.webp",
+          "filename": "IMG_4238.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4243.jpg.webp",
+          "filename": "IMG_4243.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4244.jpg.webp",
+          "filename": "IMG_4244.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4245.jpg.webp",
+          "filename": "IMG_4245.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4246.jpg.webp",
+          "filename": "IMG_4246.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4259.jpg.webp",
+          "filename": "IMG_4259.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4261.jpg.webp",
+          "filename": "IMG_4261.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4264.jpg.webp",
+          "filename": "IMG_4264.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4267.jpg.webp",
+          "filename": "IMG_4267.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4269.jpg.webp",
+          "filename": "IMG_4269.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4277.jpg.webp",
+          "filename": "IMG_4277.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4279.jpg.webp",
+          "filename": "IMG_4279.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Midtnordisk%202026/IMG_4286.jpg.webp",
+          "filename": "IMG_4286.jpg.webp",
+          "alt": "Midtnordisk 2026",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        }
+      ]
     }
   ]
 }
