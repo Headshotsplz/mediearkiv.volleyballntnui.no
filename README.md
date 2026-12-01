@@ -54,4 +54,10 @@ egen bildelagring.
 
 ## Kontroll
 
+`npm run build` lager også små WebP-forhåndsvisninger (maks 600 × 600 piksler,
+uten beskjæring) fra de publiserte nettbildene. Disse brukes i albumoversikten
+og bilderutenettet. Bildevisning og nedlasting bruker fortsatt de store nettbildene.
+Forhåndsvisningene genereres automatisk i `dist/thumbnails`, også ved publisering,
+og endrer ikke originalfiler, albumutvalg eller stabile bildelenker.
+
 `npm test` kontrollerer albumstruktur og kreditering.
