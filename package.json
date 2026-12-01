@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "start": "node scripts/serve.cjs",
-    "test": "node --test tests/build.test.cjs",
+    "test": "node --test tests/*.test.cjs",
     "prepare:images": "node scripts/prepare-images.cjs"
   },
   "devDependencies": {
