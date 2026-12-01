@@ -27,10 +27,18 @@
   const credits=window.PhotoViewer.albumCredits(currentAlbum);
   $('album-credit').replaceChildren();$('album-credit').hidden=!credits.length;
   for(const item of credits){
-   const line=el('p'),url=safeLicence(item.creditUrl);
+   const row=el('div','album-credit-row'),line=el('p'),url=safeLicence(item.creditUrl);
    if(url){const link=el('a','',item.credit);link.href=url;link.target='_blank';link.rel='noopener noreferrer';line.append(link);}
    else line.textContent=item.credit;
-   $('album-credit').append(line);
+   const button=el('button','album-copy-credit',t('copy')),status=el('p','album-copy-status');
+   button.type='button';status.setAttribute('role','status');
+   button.onclick=async()=>{
+    button.disabled=true;status.textContent='';
+    const copied=await links.copyLink(navigator.clipboard,item.credit);
+    if(!row.isConnected)return;
+    button.disabled=false;status.textContent=t(copied?'copied':'copyFailed');
+   };
+   row.append(line,button,status);$('album-credit').append(row);
   }
   const sourceAlbum=safeLicence(currentAlbum?.sourceAlbumUrl);
   $('album-downloads').hidden=!sourceAlbum;$('viewer-source-album').hidden=!sourceAlbum;
