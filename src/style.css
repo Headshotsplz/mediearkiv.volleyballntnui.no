@@ -5,3 +5,5 @@ header{display:flex;align-items:center;gap:28px;padding:16px 5.5%;min-height:104
 .album-downloads{margin-bottom:26px}.album-downloads p{margin:12px 0 0;max-width:720px}.viewer-actions{flex-wrap:wrap}
 
 .route-notice{padding:16px 20px;border-left:3px solid var(--yellow);background:var(--paper);margin-bottom:24px}.viewer-bottom>div{min-width:0}.viewer-actions{flex-shrink:1}#copy-link{padding:10px 14px;border:1px solid var(--line);border-radius:3px;min-height:44px}#copy-link:hover{border-color:var(--yellow)}#link-status{font-size:.9rem;margin:8px 0}#link-status:empty{display:none}#link-fallback{margin:12px 0}#link-fallback label{display:block;margin-bottom:6px}#share-url{width:100%;min-height:44px;padding:10px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;font:inherit}
+
+.album-credit{margin:-10px 0 24px;color:var(--muted);overflow-wrap:anywhere}.album-credit p{margin:0 0 6px}.album-credit a{text-decoration:underline;text-underline-offset:4px}.album-credit a:hover{color:var(--yellow)}#viewer-image{touch-action:pan-y pinch-zoom}

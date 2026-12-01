@@ -24,6 +24,14 @@
  function crumb(label,href){const node=el(href?'a':'span','',label);if(href)node.href=href;else node.setAttribute('aria-current','page');$('breadcrumbs').append(node);}
  function render(){
   const {album:id}=route();currentAlbum=id?data.albums.find(a=>a.id===id):null;renderedAlbum=id;
+  const credits=window.PhotoViewer.albumCredits(currentAlbum);
+  $('album-credit').replaceChildren();$('album-credit').hidden=!credits.length;
+  for(const item of credits){
+   const line=el('p'),url=safeLicence(item.creditUrl);
+   if(url){const link=el('a','',item.credit);link.href=url;link.target='_blank';link.rel='noopener noreferrer';line.append(link);}
+   else line.textContent=item.credit;
+   $('album-credit').append(line);
+  }
   const sourceAlbum=safeLicence(currentAlbum?.sourceAlbumUrl);
   $('album-downloads').hidden=!sourceAlbum;$('viewer-source-album').hidden=!sourceAlbum;
   for(const link of [$('source-album'),$('viewer-source-album')]){if(sourceAlbum)link.href=sourceAlbum;else link.removeAttribute('href');}
@@ -52,7 +60,10 @@
   $('status').textContent=$('heading').textContent+'. '+$('count').textContent;
  }
  function safeLicence(value){try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:'';}catch{return '';}}
- function paintPhoto(){copyRequest++;$('link-status').textContent='';$('link-fallback').hidden=true;$('share-url').value='';const photo=currentAlbum.images[photoIndex];$('viewer-image').src=photo.src;$('viewer-image').alt=photo.alt;$('viewer-title').textContent=currentAlbum.title;$('viewer-position').textContent=`${photoIndex+1} / ${currentAlbum.images.length}`;$('credit').replaceChildren();$('credit').hidden=Boolean(photo.creditNotRequired);$('copy-credit').hidden=Boolean(photo.creditNotRequired);const creditUrl=safeLicence(photo.creditUrl);if(photo.credit&&creditUrl){const link=el('a','',photo.credit);link.href=creditUrl;link.target='_blank';link.rel='noopener noreferrer';$('credit').append(link);}else $('credit').textContent=photo.credit||t('missing');$('copy-credit').disabled=!photo.credit;$('copy-status').textContent='';$('download').href=photo.src;$('download').download=photo.filename;const licence=safeLicence(photo.licenseUrl);$('license').hidden=!licence;if(licence)$('license').href=licence;$('previous').disabled=photoIndex===0;$('next').disabled=photoIndex===currentAlbum.images.length-1;}
+ function paintPhoto(){resetSwipe();copyRequest++;$('link-status').textContent='';$('link-fallback').hidden=true;$('share-url').value='';const photo=currentAlbum.images[photoIndex];$('viewer-image').src=photo.src;$('viewer-image').alt=photo.alt;$('viewer-title').textContent=currentAlbum.title;$('viewer-position').textContent=`${photoIndex+1} / ${currentAlbum.images.length}`;$('credit').replaceChildren();$('credit').hidden=Boolean(photo.creditNotRequired);$('copy-credit').hidden=Boolean(photo.creditNotRequired);const creditUrl=safeLicence(photo.creditUrl);if(photo.credit&&creditUrl){const link=el('a','',photo.credit);link.href=creditUrl;link.target='_blank';link.rel='noopener noreferrer';$('credit').append(link);}else $('credit').textContent=photo.credit||t('missing');$('copy-credit').disabled=!photo.credit;$('copy-status').textContent='';$('download').href=photo.src;$('download').download=photo.filename;const licence=safeLicence(photo.licenseUrl);$('license').hidden=!licence;if(licence)$('license').href=licence;$('previous').disabled=photoIndex===0;$('next').disabled=photoIndex===currentAlbum.images.length-1;}
+ const resetSwipe=window.PhotoViewer.attachSwipe($('viewer-image'),direction=>$(direction).click(),{
+  enabled:()=>$('viewer').open&&(!window.visualViewport||window.visualViewport.scale<=1.01)
+ });
  const navigation=links.createNavigation({location,history,onChange:()=>syncRoute()});
  function openPhoto(index){navigation.open(currentAlbum,currentAlbum.images[index]);}
  function syncRoute(force=false){
@@ -71,7 +82,7 @@
    }
   }
  }
- function closePhoto(){navigation.close();}
+ function closePhoto(){resetSwipe();navigation.close();}
  function language(){document.documentElement.lang=lang;document.querySelector('.skip').textContent=lang==='nb'?'Hopp til innhold':'Skip to content';document.querySelector('.brand').setAttribute('aria-label',lang==='nb'?'NTNUI Volleyball, hovedsiden':'NTNUI Volleyball, main website');$('navigation').setAttribute('aria-label',lang==='nb'?'Hovedmeny':'Main navigation');$('breadcrumbs').setAttribute('aria-label',lang==='nb'?'Brødsmuler':'Breadcrumbs');$('viewer').setAttribute('aria-label',lang==='nb'?'Bildevisning':'Photo viewer');document.title=t('title')+' | NTNUI Volleyball';document.querySelectorAll('[data-i18n]').forEach(n=>n.textContent=t(n.dataset.i18n));document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===lang)));$('menu').textContent=t('menu')+' ☰';document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',t('close')));$('previous').setAttribute('aria-label',t('previous'));$('next').setAttribute('aria-label',t('next'));$('copy-credit').textContent=t('copy');$('download').textContent=t('download');$('license').textContent=t('license');syncRoute(true);}
  document.querySelectorAll('[data-language]').forEach(b=>b.onclick=()=>{lang=b.dataset.language;try{localStorage.setItem('archive-language',lang);}catch{}language();});
  const clubMenu=$('club-menu');
