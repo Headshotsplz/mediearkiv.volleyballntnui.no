@@ -4,8 +4,8 @@
  const words={nb:{archive:'Bildearkiv',usage:'Bruk av bilder',club:'Klubbens nettside',title:'Mediearkiv',intro:'Kamper, lag og livet i klubben.\nFinn bildene fra NTNUI Volleyball.',browse:'Utforsk arkivet',collection:'BILDER FRA KLUBBEN',footer:'Klubbens bilder, samlet på ett sted.',contact:'Kontakt oss',albums:'Album',photos:'bilder',albumCount:'album',empty:'Her kommer albumene',emptyText:'Bildene blir tilgjengelige når de første albumene er lagt til.',close:'Lukk',previous:'Forrige bilde',next:'Neste bilde',copy:'Kopier kreditering',download:'Last ned nettversjon',license:'Se lisens',missing:'Fotograf ikke oppgitt',copied:'Krediteringen er kopiert.',copyFailed:'Kunne ikke kopiere. Marker og kopier krediteringen over.',notFound:'Albumet finnes ikke',viewPhoto:'Åpne bilde',menu:'Meny'},en:{archive:'Photo archive',usage:'Using photos',club:'Club website',title:'Media archive',intro:'Matches, teams and club life.\nExplore photos from NTNUI Volleyball.',browse:'Explore the archive',collection:'PHOTOS FROM THE CLUB',footer:'The club’s photos, all in one place.',contact:'Contact us',albums:'Albums',photos:'photos',albumCount:'albums',empty:'Albums are on their way',emptyText:'Photos will be available when the first albums are added.',close:'Close',previous:'Previous photo',next:'Next photo',copy:'Copy credit',download:'Download web version',license:'View licence',missing:'Photographer not specified',copied:'Credit copied.',copyFailed:'Could not copy. Select and copy the credit above.',notFound:'Album not found',viewPhoto:'Open photo',menu:'Menu'}};
  Object.assign(words.nb,{join:'Bli med',teams:'Våre lag',matches:'Kamper og tabell',about:'Om klubben',members:'For medlemmer',honors:'Hedersbevisninger',training:'Treningstider',suggestions:'Forbedringsforslag',eventsHandbook:'Arrangementshåndbok',clubHandbook:'Klubbhåndbok',antidoping:'Antidoping'});
  Object.assign(words.en,{join:'Join us',teams:'Our teams',matches:'Matches and standings',about:'About the club',members:'For members',honors:'Honours',training:'Training times',suggestions:'Suggestions',eventsHandbook:'Event handbook',clubHandbook:'Club handbook',antidoping:'Anti-doping'});
- Object.assign(words.nb,{contactEyebrow:'VI SEES I HALLEN',contactTitle:'Noe du lurer på?',contactBody:'Vi hjelper deg med å finne veien inn.',report:'Varsling'});
- Object.assign(words.en,{contactEyebrow:'SEE YOU ON COURT',contactTitle:'Any questions?',contactBody:'We help you find your way into the club.',report:'Report a concern'});
+ Object.assign(words.nb,{contactEyebrow:'VI SEES I HALLEN',contactTitle:'Noe du lurer på?',contactBody:'Spørsmål om bilder, kreditering eller bruk? Kontakt oss.',report:'Varsling'});
+ Object.assign(words.en,{contactEyebrow:'SEE YOU ON COURT',contactTitle:'Any questions?',contactBody:'Questions about photos, credits or usage? Contact us.',report:'Report a concern'});
  Object.assign(words.nb,{sourceAlbum:'Last ned via Google Foto ↗',sourceHelp:'Åpne albumet og velg ⋮ → Last ned alle for å laste ned hele albumet. Enkeltbilder kan også lastes ned der.'});
  Object.assign(words.en,{sourceAlbum:'Download via Google Photos ↗',sourceHelp:'Open the album and choose ⋮ → Download all to download the entire album. You can also download individual photos there.'});
  Object.assign(words.nb,{"guidelinesTitle":"Kreditering av bilder","picturesBody":"Når du bruker eller deler et bilde, skal fotografen krediteres slik det står ved bildet. Åpne bildet og bruk «Kopier kreditering» for å få riktig navn og eventuell Instagram-konto.","creditExampleLabel":"Eksempel for bilder tatt av Kristin Sel Skråmestø:","creditExample":"Foto: Kristin Sel Skråmestø / @kristinselfoto","creditException":"Album som er merket uten krav om kreditering, som Fotoveggen, er unntatt."});
@@ -14,7 +14,8 @@
  Object.assign(words.en,{copyLink:'Copy photo link',linkCopied:'Photo link copied.',linkCopyFailed:'Could not copy automatically. Select and copy the link below.',manualLink:'Photo link',photoMissing:'This photo is no longer in the album. You can browse the remaining photos below.',albumMissing:'The album in this link no longer exists. Return to the photo archive to find other albums.',invalidLink:'This photo link is invalid. Choose a photo from the album or return to the photo archive.'});
  let lang='nb';try{lang=localStorage.getItem('archive-language')==='en'?'en':'nb';}catch{}
  const links=window.PhotoLinks;
- let currentAlbum=null,photoIndex=0,renderedAlbum,copyRequest=0;const t=key=>words[lang][key]||key;
+ Object.assign(words.nb,{years:'Årsmapper'});Object.assign(words.en,{years:'Year folders'});
+ let currentAlbum=null,photoIndex=0,renderedAlbum,renderedYear,copyRequest=0;const t=key=>words[lang][key]||key;
  function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
  function route(){return links.parse(location.hash);}
  function image(src,alt){const img=el('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>img.classList.toggle('portrait',img.naturalHeight>img.naturalWidth));return img;}
@@ -22,8 +23,13 @@
  function photoCount(album){return album.images.length+children(album).reduce((n,a)=>n+photoCount(a),0);}
  function albumCard(album){const card=el('a','folder-card album-card');card.href='#album/'+album.id;const cover=el('div','folder-cover');const coverImage=image(album.coverThumbnail||album.cover,'');if(album.coverFit==='contain')coverImage.style.objectFit='contain';cover.append(coverImage);const bar=el('div','folder-bar');bar.append(el('h3','',album.title),el('small','',`${album.date?new Intl.DateTimeFormat(lang==='nb'?'nb-NO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(album.date+'T12:00:00Z'))+' · ':''}${photoCount(album)} ${t('photos')}`));card.append(cover,bar);return card;}
  function crumb(label,href){const node=el(href?'a':'span','',label);if(href)node.href=href;else node.setAttribute('aria-current','page');$('breadcrumbs').append(node);}
+ function yearCard(year){
+  const albums=data.albums.filter(a=>!a.parentId&&a.year===year),card=el('a','folder-card album-card');card.href='#year/'+year;
+  const cover=el('div','folder-cover'),art=el('div','year-art');art.append(el('strong','',year));art.setAttribute('aria-hidden','true');cover.append(art);
+  const bar=el('div','folder-bar');bar.append(el('h3','',year),el('small','',`${albums.length} ${t('albumCount')} · ${albums.reduce((n,a)=>n+photoCount(a),0)} ${t('photos')}`));card.append(cover,bar);return card;
+ }
  function render(){
-  const {album:id}=route();currentAlbum=id?data.albums.find(a=>a.id===id):null;renderedAlbum=id;
+  const {album:id,year}=route();currentAlbum=id?data.albums.find(a=>a.id===id):null;renderedAlbum=id;renderedYear=year;
   const credits=window.PhotoViewer.albumCredits(currentAlbum);
   $('album-credit').replaceChildren();$('album-credit').hidden=!credits.length;
   for(const item of credits){
@@ -47,11 +53,12 @@
   if(id){
    crumb(t('archive'),'#folders');$('breadcrumbs').append(el('span','','/'));
    if(currentAlbum){
+    crumb(currentAlbum.year,'#year/'+currentAlbum.year);$('breadcrumbs').append(el('span','','/'));
     const ancestors=[];let parent=data.albums.find(a=>a.id===currentAlbum.parentId);
     while(parent){ancestors.unshift(parent);parent=data.albums.find(a=>a.id===parent.parentId);}
     ancestors.forEach(a=>{crumb(a.title,'#album/'+a.id);$('breadcrumbs').append(el('span','','/'));});crumb(currentAlbum.title);
    }else crumb(t('notFound'));
-  }
+  }else if(year){crumb(t('archive'),'#folders');$('breadcrumbs').append(el('span','','/'));crumb(year);}
   $('subalbums').replaceChildren();$('subalbums').hidden=true;$('grid').replaceChildren();$('grid').className=currentAlbum?'photo-grid':'folder-grid';$('empty').hidden=true;$('album-description').hidden=true;
   if(currentAlbum){
    const nested=children(currentAlbum);$('subalbums').hidden=!nested.length;nested.forEach(a=>$('subalbums').append(albumCard(a)));
@@ -59,11 +66,15 @@
    if(currentAlbum.description){$('album-description').textContent=currentAlbum.description;$('album-description').hidden=false;}
    currentAlbum.images.forEach((photo,index)=>{const button=el('button','photo');button.setAttribute('aria-label',t('viewPhoto')+' '+(index+1)+': '+photo.alt);button.append(image(photo.thumbnail||photo.src,photo.alt));button.onclick=()=>openPhoto(index);$('grid').append(button);});
   }else if(id){$('heading').textContent=t('notFound');$('count').textContent='';}
-  else{
-   const albums=data.albums.filter(a=>!a.parentId);
-   $('heading').textContent=t('albums')+' 2026';$('count').textContent=albums.length+' '+t('albumCount')+' · '+albums.reduce((n,a)=>n+photoCount(a),0)+' '+t('photos');
+  else if(year){
+   const albums=data.albums.filter(a=>!a.parentId&&a.year===year);
+   $('heading').textContent=t('albums')+' '+year;$('count').textContent=albums.length+' '+t('albumCount')+' · '+albums.reduce((n,a)=>n+photoCount(a),0)+' '+t('photos');
    albums.forEach(a=>$('grid').append(albumCard(a)));
    if(!albums.length){$('empty').hidden=false;$('empty-title').textContent=t('empty');$('empty-text').textContent=t('emptyText');}
+  }else{
+   const years=[...new Set([...data.years,...data.albums.map(a=>a.year)])].sort().reverse();
+   $('heading').textContent=t('archive');$('count').textContent=years.length+' '+t('years').toLowerCase();
+   years.forEach(year=>$('grid').append(yearCard(year)));
   }
   $('status').textContent=$('heading').textContent+'. '+$('count').textContent;
  }
@@ -76,7 +87,7 @@
  function openPhoto(index){navigation.open(currentAlbum,currentAlbum.images[index]);}
  function syncRoute(force=false){
   const target=route(),resolved=links.resolve(data.albums,target);
-  if(force||renderedAlbum!==target.album)render();
+  if(force||renderedAlbum!==target.album||renderedYear!==target.year)render();
   $('route-notice').hidden=!resolved.error;
   $('route-notice').textContent=resolved.error?t(resolved.error):'';
   if(resolved.index>=0&&!resolved.error){
@@ -114,5 +125,5 @@
   $('link-fallback').hidden=copied;
   if(!copied){$('share-url').value=url;$('share-url').focus();$('share-url').select();}
  };
- window.addEventListener('hashchange',()=>{const changedAlbum=renderedAlbum!==route().album;closeNavigation();syncRoute();if(changedAlbum&&location.hash!=='#folders')window.scrollTo(0,0);});language();
+ window.addEventListener('hashchange',()=>{const target=route(),changedAlbum=renderedAlbum!==target.album||renderedYear!==target.year;closeNavigation();syncRoute();if(changedAlbum&&location.hash!=='#folders')window.scrollTo(0,0);});language();
 })();

@@ -20,7 +20,8 @@
    photo:parts[2]==='photo'&&parts[3]?parts[3]:null,
    invalid:!parts[1]||!(parts.length===2||(parts.length===4&&parts[2]==='photo'&&parts[3]))
   };
-  return {album:null,photo:null,invalid:!['','folders','content','guidelines','kontakt','year'].includes(parts[0])};
+  if(parts[0]==='year')return {album:null,photo:null,year:parts[1]||null,invalid:parts.length!==2||!/^\d{4}$/.test(parts[1])};
+  return {album:null,photo:null,invalid:!['','folders','content','guidelines','kontakt'].includes(parts[0])};
  }
  function resolve(albums,route){
   const album=albums.find(a=>a.id===route.album)||null;
