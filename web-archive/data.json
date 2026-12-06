@@ -13841,6 +13841,91 @@
           "creditNotRequired": false
         }
       ]
+    },
+    {
+      "id": "b54c22669159fb32",
+      "parentId": null,
+      "year": "2026",
+      "title": "Styre Portrettbilder",
+      "date": "",
+      "category": "Portrettbilder",
+      "description": "",
+      "sourceAlbumUrl": "",
+      "photographer": "Hannah Brevik Aarønes",
+      "cover": "media/2026/Styret/0987282f-b087-4b31-bbad-423d55cba4c1.jpg.webp",
+      "coverFit": "contain",
+      "images": [
+        {
+          "src": "media/2026/Styret/0987282f-b087-4b31-bbad-423d55cba4c1.jpg.webp",
+          "filename": "0987282f-b087-4b31-bbad-423d55cba4c1.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/a0a8d255-6d90-4ab7-9c7e-2ce25f8d1a64.jpg.webp",
+          "filename": "a0a8d255-6d90-4ab7-9c7e-2ce25f8d1a64.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/a8f9dc62-1bcc-44c9-8fc7-48e41507c756.jpg.webp",
+          "filename": "a8f9dc62-1bcc-44c9-8fc7-48e41507c756.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/b08929a1-81dd-4f0e-8a01-d10f76e1b535.jpg.webp",
+          "filename": "b08929a1-81dd-4f0e-8a01-d10f76e1b535.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/ce51627f-aa39-404a-9d11-5006925b6b23.jpg.webp",
+          "filename": "ce51627f-aa39-404a-9d11-5006925b6b23.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/cf36d190-0f7e-4efd-bbbc-b3e9969050b4.jpg.webp",
+          "filename": "cf36d190-0f7e-4efd-bbbc-b3e9969050b4.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        },
+        {
+          "src": "media/2026/Styret/fc44cab0-ac98-4571-b771-d3507d871489.jpg.webp",
+          "filename": "fc44cab0-ac98-4571-b771-d3507d871489.jpg.webp",
+          "alt": "Styre Portrettbilder",
+          "photographer": "Hannah Brevik Aarønes",
+          "credit": "Foto: Hannah Brevik Aarønes",
+          "creditUrl": "",
+          "licenseUrl": "",
+          "creditNotRequired": false
+        }
+      ]
     }
   ]
 }
