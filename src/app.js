@@ -12,6 +12,8 @@
  Object.assign(words.en,{"guidelinesTitle":"Photo credits","picturesBody":"When using or sharing a photo, credit the photographer as shown with the image. Open the photo and select “Copy credit” to get the correct name and any Instagram handle.","creditExampleLabel":"Example for photos by Kristin Sel Skråmestø:","creditExample":"Foto: Kristin Sel Skråmestø / @kristinselfoto","creditException":"Albums marked as not requiring a credit, such as Fotoveggen, are exempt."});
  Object.assign(words.nb,{copyLink:'Kopier bildelenke',linkCopied:'Bildelenken er kopiert.',linkCopyFailed:'Kunne ikke kopiere automatisk. Marker og kopier lenken nedenfor.',manualLink:'Bildelenke',photoMissing:'Bildet finnes ikke lenger i dette albumet. Du kan se de andre bildene nedenfor.',albumMissing:'Albumet i lenken finnes ikke lenger. Gå tilbake til bildearkivet for å finne andre album.',invalidLink:'Bildelenken er ugyldig. Velg et bilde fra albumet, eller gå tilbake til bildearkivet.'});
  Object.assign(words.en,{copyLink:'Copy photo link',linkCopied:'Photo link copied.',linkCopyFailed:'Could not copy automatically. Select and copy the link below.',manualLink:'Photo link',photoMissing:'This photo is no longer in the album. You can browse the remaining photos below.',albumMissing:'The album in this link no longer exists. Return to the photo archive to find other albums.',invalidLink:'This photo link is invalid. Choose a photo from the album or return to the photo archive.'});
+ Object.assign(words.nb,{latestAlbums:'Nyeste album',copyAlbum:'Kopier albumlenke',albumCopied:'Albumlenken er kopiert.',albumLink:'Albumlenke'});
+ Object.assign(words.en,{latestAlbums:'Latest albums',copyAlbum:'Copy album link',albumCopied:'Album link copied.',albumLink:'Album link'});
  let lang='nb';try{lang=localStorage.getItem('archive-language')==='en'?'en':'nb';}catch{}
  const links=window.PhotoLinks;
  Object.assign(words.nb,{years:'Årsmapper'});Object.assign(words.en,{years:'Year folders'});
@@ -28,10 +30,56 @@
   const cover=el('div','folder-cover'),art=el('div','year-art');art.append(el('strong','',year));art.setAttribute('aria-hidden','true');cover.append(art);
   const bar=el('div','folder-bar');bar.append(el('h3','',year),el('small','',`${albums.length} ${t('albumCount')} · ${albums.reduce((n,a)=>n+photoCount(a),0)} ${t('photos')}`));card.append(cover,bar);return card;
  }
+ function newestFirst(a,b){
+  return b.date.localeCompare(a.date)||a.title.localeCompare(b.title,lang);
+ }
+ function renderHome(years){
+  const grid=$('grid');
+  grid.className='archive-home';
+  const latest=data.albums.filter(a=>!a.parentId&&a.date&&photoCount(a)>0).sort(newestFirst).slice(0,3);
+  if(latest.length){
+   const cards=el('div','folder-grid latest-albums');
+   cards.append(...latest.map(albumCard));
+   grid.append(el('h2','',t('latestAlbums')),cards);
+  }
+  const folders=el('div','folder-grid');
+  folders.append(...years.map(yearCard));
+  grid.append(el('h2','',t('years')),folders);
+ }
+ function addAlbumLink(album){
+  const actions=$('album-credit');
+  const row=actions.querySelector('.album-credit-row')||el('div','album-credit-row');
+  if(!row.parentNode)actions.append(row);
+  const button=el('button','album-copy-credit',t('copyAlbum'));
+  button.type='button';
+  const status=el('p','album-copy-status');
+  status.setAttribute('role','status');
+  const field=el('input','album-link-field');
+  field.type='url';
+  field.readOnly=true;
+  field.setAttribute('aria-label',t('albumLink'));
+  field.hidden=true;
+  const url=new URL(links.albumHash(album.id),location.origin+location.pathname).href;
+  button.onclick=async()=>{
+   status.textContent='';
+   field.hidden=true;
+   const copied=await links.copyLink(navigator.clipboard,url);
+   if(!row.isConnected)return;
+   status.textContent=t(copied?'albumCopied':'linkCopyFailed');
+   if(!copied){
+    field.value=url;
+    field.hidden=false;
+    field.focus();
+    field.select();
+   }
+  };
+  row.insertBefore(button,row.querySelector('.album-copy-status'));
+  row.append(status,field);
+ }
  function render(){
   const {album:id,year}=route();currentAlbum=id?data.albums.find(a=>a.id===id):null;renderedAlbum=id;renderedYear=year;
   const credits=window.PhotoViewer.albumCredits(currentAlbum);
-  $('album-credit').replaceChildren();$('album-credit').hidden=!credits.length;
+  $('album-credit').replaceChildren();$('album-credit').hidden=!currentAlbum;
   for(const item of credits){
    const row=el('div','album-credit-row'),line=el('p'),url=safeLicence(item.creditUrl);
    if(url){const link=el('a','',item.credit);link.href=url;link.target='_blank';link.rel='noopener noreferrer';line.append(link);}
@@ -46,6 +94,7 @@
    };
    row.append(line,button,status);$('album-credit').append(row);
   }
+  if(currentAlbum)addAlbumLink(currentAlbum);
   const sourceAlbum=safeLicence(currentAlbum?.sourceAlbumUrl);
   $('album-downloads').hidden=!sourceAlbum;$('viewer-source-album').hidden=!sourceAlbum;
   for(const link of [$('source-album'),$('viewer-source-album')]){if(sourceAlbum)link.href=sourceAlbum;else link.removeAttribute('href');}
@@ -67,14 +116,14 @@
    currentAlbum.images.forEach((photo,index)=>{const button=el('button','photo');button.setAttribute('aria-label',t('viewPhoto')+' '+(index+1)+': '+photo.alt);button.append(image(photo.thumbnail||photo.src,photo.alt));button.onclick=()=>openPhoto(index);$('grid').append(button);});
   }else if(id){$('heading').textContent=t('notFound');$('count').textContent='';}
   else if(year){
-   const albums=data.albums.filter(a=>!a.parentId&&a.year===year).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,lang));
+   const albums=data.albums.filter(a=>!a.parentId&&a.year===year).sort(newestFirst);
    $('heading').textContent=t('albums')+' '+year;$('count').textContent=albums.length+' '+t('albumCount')+' · '+albums.reduce((n,a)=>n+photoCount(a),0)+' '+t('photos');
    albums.forEach(a=>$('grid').append(albumCard(a)));
    if(!albums.length){$('empty').hidden=false;$('empty-title').textContent=t('empty');$('empty-text').textContent=t('emptyText');}
   }else{
    const years=[...new Set([...data.years,...data.albums.map(a=>a.year)])].sort().reverse();
    $('heading').textContent=t('archive');$('count').textContent=years.length+' '+t('years').toLowerCase();
-   years.forEach(year=>$('grid').append(yearCard(year)));
+   renderHome(years);
   }
   $('status').textContent=$('heading').textContent+'. '+$('count').textContent;
  }
