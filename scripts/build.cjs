@@ -52,6 +52,28 @@ async function build(){
  function copyImages(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory()&&!entry.name.startsWith('.'))copyImages(file);else if(isPhotoFile(dir,entry)){const dest=path.join(out,'media',path.relative(path.join(root,'bilder'),file));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(file,dest);}}}
  if(fs.existsSync(prepared))fs.cpSync(path.join(root,'web-archive','media'),path.join(out,'media'),{recursive:true});
  else copyImages(path.join(root,'bilder'));
+ const {addOriginals}=require('./originals.cjs');
+ const settings=path.join(root,'local','paths.json');
+ const total=data.albums.reduce((n,a)=>n+a.images.length,0);
+ let originals=0;
+ if(!fs.existsSync(prepared)){
+   for(const album of data.albums)for(const photo of album.images){
+     photo.original={src:photo.src,filename:photo.filename};
+     originals++;
+   }
+ }else if(process.env.ORIGINALS_BASE_URL){
+   const url=new URL(process.env.ORIGINALS_BASE_URL);
+   if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Invalid public originals URL');
+   originals=addOriginals(data,null,out,url.href.replace(/\/$/,''));
+ }else{
+   if(fs.existsSync(settings)){
+     const folder=JSON.parse(fs.readFileSync(settings,'utf8')).bilder;
+     if(folder) originals+=addOriginals(data,path.resolve(root,folder),out);
+   }
+   originals+=addOriginals(data,path.join(root,'originals'),out);
+ }
+ console.log('Originaler for nedlasting: '+originals+'/'+total);
+ if(originals<total) console.warn('Mangler originaler. Nedlasting er deaktivert for disse bildene.');
  const previews=await require('./thumbnails.cjs').addThumbnails(data,out);
  fs.writeFileSync(path.join(out,'data.js'),'window.ARCHIVE='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n');
  console.log(`Forhåndsvisninger: ${previews.count} bilder, ${(previews.previewBytes/1024/1024).toFixed(1)} MB (store nettbilder: ${(previews.sourceBytes/1024/1024).toFixed(1)} MB).`);
